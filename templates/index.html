@@ -9,10 +9,9 @@
     <h1>Grade Archive</h1>
     <p>ユーザーごとの教科成績を管理するアプリ</p>
     <ul>
-      <li><a href="{{ url_for('user.list') }}">ユーザー</a></li>
-      <!-- 教科・成績は担当者のBlueprint登録前でもトップが落ちないよう、連携仕様で決めたURLを直接書く -->
-      <li><a href="/subjects/">教科</a></li>
-      <li><a href="/grades/">成績</a></li>
+      <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
+      <li><a href="{{ url_for('product.list') }}">製品</a></li>
+      <li><a href="{{ url_for('grade.list') }}">成績</a></li>
     </ul>
 </body>
 </html>
