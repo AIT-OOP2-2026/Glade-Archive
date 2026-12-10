@@ -17,14 +17,14 @@
         <label>ユーザー: 
             <select name="user_id" required>
                 {% for user in users %}
-                    <option value="{{ user.id }}" {% if grade.user.id == user.id %}selected{% endif %}>{{ user.name }}</option>
+                    <option value="{{ user.id }}" {% if grade.user.id == user.id %}selected{% endif %}>{{ user.nickname }}</option>
                 {% endfor %}
             </select>
         </label><br>
         <label>科目: 
             <select name="subject_id" required>
-                {% for product in products %}
-                    <option value="{{ product.id }}" {% if grade.subject.id == product.id %}selected{% endif %}>{{ product.name }}</option>
+                {% for subject in subjects %}
+                    <option value="{{ subject.id }}" {% if grade.subject.id == subject.id %}selected{% endif %}>{{ subject.name }}</option>
                 {% endfor %}
             </select>
         </label><br>

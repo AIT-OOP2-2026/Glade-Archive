@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>データ一覧</title>
+    <title>成績一覧</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
@@ -26,7 +26,7 @@
             {% for grade in items %}
             <tr>
                 <td><a href="{{ url_for('grade.edit', grade_id=grade.id) }}">編集</a></td>
-                <td>{{ grade.user.name }}</td>
+                <td>{{ grade.user.nickname }}</td>
                 <td>{{ grade.subject.name }}</td>
                 <td>{{ grade.rate }}</td>
             </tr>

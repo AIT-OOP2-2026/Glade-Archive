@@ -2,7 +2,6 @@ from peewee import SqliteDatabase
 from .db import db
 from .user import User
 from .product import Product
-from .order import Order
 from .subject import Subject
 from .grade import Grade
 
@@ -10,7 +9,6 @@ from .grade import Grade
 MODELS = [
     User,
     Product,
-    Order,
     Subject,
     Grade,
 ]
