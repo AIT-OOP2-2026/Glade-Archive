@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from models import Grade, User, Product
+from models import Grade, User, Subject
 
 # Blueprintの作成
 grade_bp = Blueprint('grade', __name__, url_prefix='/grades')
@@ -21,8 +21,8 @@ def add():
         return redirect(url_for('grade.list'))
     
     users = User.select()
-    products = Product.select()
-    return render_template('grade_add.html', users=users, products=products)
+    subjects = Subject.select()
+    return render_template('grade_add.html', users=users, subjects=subjects)
 
 
 @grade_bp.route('/edit/<int:grade_id>', methods=['GET', 'POST'])
@@ -39,5 +39,5 @@ def edit(grade_id):
         return redirect(url_for('grade.list'))
 
     users = User.select()
-    products = Product.select()
-    return render_template('grade_edit.html', grade=grade, users=users, products=products)
+    subjects = Subject.select()
+    return render_template('grade_edit.html', grade=grade, users=users, subjects=subjects)

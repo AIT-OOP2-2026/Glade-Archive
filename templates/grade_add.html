@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>注文追加</title>
+    <title>成績追加</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
@@ -17,14 +17,14 @@
         <label>ユーザー: 
             <select name="user_id" required>
                 {% for user in users %}
-                    <option value="{{ user.id }}">{{ user.name }}</option>
+                    <option value="{{ user.id }}">{{ user.nickname }}</option>
                 {% endfor %}
             </select>
         </label><br>
         <label>科目: 
             <select name="subject_id" required>
-                {% for product in products %}
-                    <option value="{{ product.id }}">{{ product.name }}</option>
+                {% for subject in subjects %}
+                    <option value="{{ subject.id }}">{{ subject.name }}</option>
                 {% endfor %}
             </select>
         </label><br>
