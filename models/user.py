@@ -2,8 +2,8 @@ from peewee import Model, CharField, IntegerField
 from .db import db
 
 class User(Model):
-    name = CharField()
-    age = IntegerField()
+    nickname = CharField(max_length=8, unique=True)
+    school_year = IntegerField()
 
     class Meta:
         database = db
