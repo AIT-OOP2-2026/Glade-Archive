@@ -17,16 +17,16 @@
         <thead>
             <tr>
                 <th>&nbsp;</th>
-                <th>名前</th>
-                <th>年齢</th>
+                <th>ニックネーム</th>
+                <th>学年</th>
             </tr>
         </thead>
         <tbody>
             {% for user in items %}
             <tr>
                 <td><a href="{{ url_for('user.edit', user_id=user.id) }}">編集</a></td>
-                <td>{{ user.name }}</td>
-                <td>{{ user.age }}</td>
+                <td>{{ user.nickname }}</td>
+                <td>{{ user.school_year }}年</td>
             </tr>
             {% endfor %}
         </tbody>
