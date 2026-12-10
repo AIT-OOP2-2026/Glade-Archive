@@ -1,4 +1,4 @@
-# アプリ名: Glade Archive
+# アプリ名: Grade Archive
 
 ---
 
