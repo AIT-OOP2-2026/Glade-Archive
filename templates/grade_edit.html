@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>成績編集</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>成績を編集</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('grade.list') }}">成績一覧</a></li>
+        <li>成績の編集</li>
+    </ul>
+
+    <form action="{{ url_for('grade.edit', grade_id=grade.id) }}" method="post">
+        <label>ユーザー: 
+            <select name="user_id" required>
+                {% for user in users %}
+                    <option value="{{ user.id }}" {% if grade.user.id == user.id %}selected{% endif %}>{{ user.name }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>科目: 
+            <select name="subject_id" required>
+                {% for product in products %}
+                    <option value="{{ product.id }}" {% if grade.subject.id == product.id %}selected{% endif %}>{{ product.name }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+                <label>評価:
+            <select name="rate" required>
+                <option {% if grade.rate == '秀' %}selected{% endif %}>秀</option>
+                <option {% if grade.rate == '優' %}selected{% endif %}>優</option>
+                <option {% if grade.rate == '良' %}selected{% endif %}>良</option>
+                <option {% if grade.rate == '可' %}selected{% endif %}>可</option>
+                <option {% if grade.rate == '不可' %}selected{% endif %}>不可</option>
+            </select>
+        </label><br>
+        <button type="submit">保存</button>
+    </form>
+</body>
+</html>
