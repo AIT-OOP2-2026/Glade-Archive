@@ -1,14 +1,12 @@
 from peewee import SqliteDatabase
 from .db import db
 from .user import User
-from .product import Product
 from .subject import Subject
 from .grade import Grade
 
 # モデルのリストを定義しておくと、後でまとめて登録しやすくなります
 MODELS = [
     User,
-    Product,
     Subject,
     Grade,
 ]
