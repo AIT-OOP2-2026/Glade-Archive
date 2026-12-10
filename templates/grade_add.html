@@ -9,11 +9,11 @@
     <h1>新しい注文を追加</h1>
     <ul class="breadcrumb">
         <li><a href="{{ url_for('index') }}">HOME</a></li>
-        <li><a href="{{ url_for('order.list') }}">注文一覧</a></li>
-        <li>新規注文</li>
+        <li><a href="{{ url_for('grade.list') }}">成績一覧</a></li>
+        <li>新規成績</li>
     </ul>
     
-    <form action="{{ url_for('order.add') }}" method="post">
+    <form action="{{ url_for('grade.add') }}" method="post">
         <label>ユーザー: 
             <select name="user_id" required>
                 {% for user in users %}
@@ -21,11 +21,16 @@
                 {% endfor %}
             </select>
         </label><br>
-        <label>製品: 
-            <select name="product_id" required>
+        <label>科目: 
+            <select name="subject_id" required>
                 {% for product in products %}
                     <option value="{{ product.id }}">{{ product.name }}</option>
                 {% endfor %}
+            </select>
+        </label><br>
+        <label>評価:
+            <select name="rate" required>
+                <option>秀</option><option>優</option><option>良</option><option>可</option><option>不可</option>
             </select>
         </label><br>
         <button type="submit">追加</button>
